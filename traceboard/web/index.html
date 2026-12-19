@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traceboard · MCP playground</title>
+<meta name="description" content="Explore repositories, trace local imports and find candidate tests with links to specific GitHub revisions.">
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4a46db"/><path d="M9 10h18M18 10v16m-9-8h18" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="26" r="3" fill="#affddc"/></svg>Traceboard <span>MCP</span></div>
+  <div id="status" role="status">Connecting</div>
+  <a class="outer" href="https://github.com/HishitMoolya/traceboard-mcp" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">Developer playground</div>
+    <h1>Explore the code<span>.</span></h1>
+    <p>Find a definition, trace its dependencies, and see which tests to run.</p>
+    <div class="endpoint"><code id="address"></code><button id="copy" title="Copy the MCP URL">Copy URL</button></div></div>
+    <svg class="map" viewBox="0 0 360 170" aria-hidden="true">
+      <defs>
+      <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle r="1.15" cx="7" cy="7" fill="#c7c9dc"/></pattern>
+      <g id="chip"><path d="M0 -23 42 0V10L0 33 -42 10V0Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><path d="M-42 0 0 23 42 0 0 -23Z" fill="#fff" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></g>
+      </defs>
+      <rect x="0" y="0" width="360" height="168" fill="url(#dots)"/>
+      <path d="M57 112 180 44 302 110M57 54 180 122 303 54" fill="none" stroke="#645eeb" stroke-width="2" stroke-dasharray="5 4"/>
+      <g color="#9794ea"><use href="#chip" transform="translate(57 54) scale(.53)"/><use href="#chip" transform="translate(303 54) scale(.53)"/><use href="#chip" transform="translate(57 112) scale(.53)"/></g>
+      <use href="#chip" transform="translate(302 110) scale(.53)" color="#229d81"/>
+      <g color="#4945da"><use href="#chip" transform="translate(180 97) scale(1.36)"/><use href="#chip" transform="translate(180 78) scale(1.36)"/><use href="#chip" transform="translate(180 59) scale(1.36)"/></g>
+      <path d="m170 53-12 6 12 6m20-12 12 6-12 6m-5-15-10 18" fill="none" stroke="#4a46db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+  <div class="board">
+    <aside><h2>Tools <small id="count"></small></h2><nav aria-label="MCP tools"></nav><div id="stats"></div></aside>
+    <section class="workspace">
+      <h2 id="tool">Connecting to the server…</h2><p id="description"></p>
+      <form><div id="fields"></div><button id="run" disabled>Run tool →</button></form>
+      <div id="examples"></div>
+      <div class="tabs"><button id="results" aria-pressed="true">Results</button><button id="json" aria-pressed="false">JSON</button><small id="timing"></small></div>
+      <div id="out" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer><span>Read-only snapshot · Static analysis may miss dynamic imports.</span><a href="https://github.com/HishitMoolya/traceboard-mcp#quickstart">Setup guide ↗</a></footer>
+</main>
+</body></html>

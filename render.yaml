@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: traceboard-mcp
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install . && python -m unittest discover -s tests
+    startCommand: traceboard --http --host 0.0.0.0
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"

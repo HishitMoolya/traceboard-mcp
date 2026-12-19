@@ -24,3 +24,15 @@ jobs:
         run: |
           traceboard --help
           python -c "from traceboard.server import BASE,create_server; create_server(); assert (BASE/'web'/'index.html').is_file()"
+      - name: Exercise all tools in Chrome
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install playwright
+          python tests/browser.py
+      - name: Save verified playground preview
+        if: matrix.python == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playground
+          path: playground.png
+          retention-days: 3

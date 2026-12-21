@@ -33,6 +33,12 @@ async def verify(read, write):
             params, key = examples[t.name]
             result = await session.call_tool(t.name, params)
             assert not result.isError and result.structuredContent[key], t.name
+            if t.name == "plan_change":
+                candidates = {item["path"]: item["chain"] for item in result.structuredContent[key]}
+                for path in ("tests/test_graph.py", "tests/test_gnn.py"):
+                    assert candidates[path], path
+                    for step in candidates[path]:
+                        assert "/GraphGuard/blob/" in step["url"], step["url"]
         for invalid in [{"query": "a", "limit": 26}, {"query": ""}, {"query": "a", "repo": "../"}]:
             assert (await session.call_tool("search_code", invalid)).isError
         assert (await session.list_resources()).resources

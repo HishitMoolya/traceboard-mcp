@@ -4,7 +4,7 @@
 ![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-4144ae)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20%2B%20Streamable%20HTTP-116a56)
 
-**Which tests should I run if I change this file?** Traceboard lets an AI assistant answer that question with a trail of import statements you can check on GitHub.
+Traceboard finds tests that may be affected by a Python change. Its read-only MCP tools trace imports back to a specific GitHub revision, so a reviewer can inspect the evidence behind each suggestion.
 
 [**Open the live playground ↗**](https://traceboard-mcp.onrender.com/) · [Connect a client](#connect-a-client) · [Architecture](docs/architecture.md) · [Run locally](#quickstart)
 
@@ -19,6 +19,16 @@ The browser is an MCP client. It discovers the server's tools, calls them over S
 3. Open **Trace imports**. Change the direction to `dependencies` and run it again. The graph module itself imports [graphguard/data.py](https://github.com/HishitMoolya/GraphGuard/blob/3c9a41c1541b031618f3d30989766fcce128dab1/graphguard/graph.py#L6).
 
 Every link above points to the same revision. The results identify candidate tests. They cannot prove coverage or predict which tests will fail.
+
+### Reproduce the review from a terminal
+
+After [installing the package](#quickstart), run the included client against the public snapshot.
+
+```sh
+python examples/impact.py https://traceboard-mcp.onrender.com/mcp
+```
+
+Look for `tests/test_graph.py` and `tests/test_gnn.py`. Each path has a chain of source links. The [transport tests](tests/test_mcp.py) check both candidates against the bundled revision without network access.
 
 ## Connect a client
 
